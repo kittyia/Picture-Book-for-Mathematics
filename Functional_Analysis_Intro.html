@@ -1104,16 +1104,16 @@ function chapter(index) {
       <span class="num">${chapterNumber(i)}</span><span>${item.title}</span>
     </a>`).join("");
   const sections = lesson.sections.map(([title, paragraphs, extra={}],i) => {
-    const figure = extra.demo ? `<section id="demo-\${i+1}" data-demo="\${extra.demo}"></section>` : "";
+    const figure = extra.demo ? `<section id="demo-${i+1}" data-demo="${extra.demo}"></section>` : "";
     const body = paragraphs.map((paragraph,j) =>
-      `<p>\${inline(paragraph)}</p>\${j+1 === extra.figureAfter ? figure : ""}`
+      `<p>${inline(paragraph)}</p>${j+1 === extra.figureAfter ? figure : ""}`
     ).join("");
-    return `<section id="section-\${i+1}" class="section">
-      <h2 tabindex="-1">\${title}</h2>
-      \${body}
-      \${showEquations(extra.formula)}
-      \${extra.figureAfter ? "" : figure}
-      \${extra.details ? expand(...extra.details) : ""}
+    return `<section id="section-${i+1}" class="section">
+      <h2 tabindex="-1">${title}</h2>
+      ${body}
+      ${showEquations(extra.formula)}
+      ${extra.figureAfter ? "" : figure}
+      ${extra.details ? expand(...extra.details) : ""}
     </section>`;
   }).join("");
   const previous = lessons[index-1], next = lessons[index+1];
